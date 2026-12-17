@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets & Local Data
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.key
+*.pem
+
+# Large Generated Outputs
+results/
+out/
+dataset/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

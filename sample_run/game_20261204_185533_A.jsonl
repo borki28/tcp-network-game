@@ -1,0 +1,42 @@
+{"rec": "header", "side": "A", "mode": "two-player mode (human vs. human)", "first": "A", "timeout": 6.0, "names": {"A": "A (server)", "B": "B (client)"}, "bot": null, "start": "2026-12-04T18:55:34"}
+{"rec": "event", "n": 1, "kind": "PKT", "side": "A", "pkt": [0, 0, 100, 10], "t": "2026-12-04T18:55:34"}
+{"rec": "event", "n": 2, "kind": "PKT", "side": "B", "pkt": [0, 10, 100, 20], "t": "2026-12-04T18:55:35"}
+{"rec": "event", "n": 3, "kind": "PKT", "side": "A", "pkt": [10, 20, 100, 10], "t": "2026-12-04T18:55:35"}
+{"rec": "event", "n": 4, "kind": "PKT", "side": "B", "pkt": [20, 10, 100, 5], "t": "2026-12-04T18:55:35"}
+{"rec": "event", "n": 5, "kind": "PKT", "side": "A", "pkt": [20, 25, 100, 10], "t": "2026-12-04T18:55:36"}
+{"rec": "event", "n": 6, "kind": "PKT", "side": "B", "pkt": [25, 10, 100, 5], "t": "2026-12-04T18:55:36"}
+{"rec": "event", "n": 7, "kind": "PKT", "side": "A", "pkt": [30, 30, 100, 10], "t": "2026-12-04T18:55:36"}
+{"rec": "event", "n": 8, "kind": "PKT", "side": "B", "pkt": [30, 10, 100, 5], "t": "2026-12-04T18:55:37"}
+{"rec": "event", "n": 9, "kind": "PKT", "side": "A", "pkt": [10, 35, 100, 10], "t": "2026-12-04T18:55:37"}
+{"rec": "event", "n": 10, "kind": "PKT", "side": "B", "pkt": [35, 20, 100, 5], "t": "2026-12-04T18:55:37"}
+{"rec": "event", "n": 11, "kind": "PKT", "side": "A", "pkt": [20, 40, 100, 10], "t": "2026-12-04T18:55:37"}
+{"rec": "event", "n": 12, "kind": "PKT", "side": "B", "pkt": [40, 30, 100, 5], "t": "2026-12-04T18:55:38"}
+{"rec": "event", "n": 13, "kind": "PKT", "side": "A", "pkt": [30, 45, 100, 10], "t": "2026-12-04T18:55:38"}
+{"rec": "event", "n": 14, "kind": "PKT", "side": "B", "pkt": [45, 40, 100, 5], "t": "2026-12-04T18:55:38"}
+{"rec": "event", "n": 15, "kind": "PKT", "side": "A", "pkt": [40, 50, 100, 60], "t": "2026-12-04T18:55:39"}
+{"rec": "event", "n": 16, "kind": "PKT", "side": "B", "pkt": [50, 100, 40, 5], "t": "2026-12-04T18:55:39"}
+{"rec": "event", "n": 17, "kind": "PKT", "side": "A", "pkt": [100, 55, 100, 40], "t": "2026-12-04T18:55:39"}
+{"rec": "event", "n": 18, "kind": "PKT", "side": "B", "pkt": [55, 140, 0, 5], "t": "2026-12-04T18:55:40"}
+{"rec": "event", "n": 19, "kind": "TIMEOUT", "side": "B", "pkt": null, "t": "2026-12-04T18:55:46"}
+{"rec": "event", "n": 20, "kind": "PKT", "side": "B", "pkt": [60, 140, 30, 5], "t": "2026-12-04T18:55:48"}
+{"rec": "event", "n": 21, "kind": "PKT", "side": "A", "pkt": [140, 65, 100, 30], "t": "2026-12-04T18:55:48"}
+{"rec": "event", "n": 22, "kind": "PKT", "side": "B", "pkt": [65, 170, 100, 5], "t": "2026-12-04T18:55:48"}
+{"rec": "event", "n": 23, "kind": "PKT", "side": "A", "pkt": [170, 70, 100, 200], "t": "2026-12-04T18:55:49"}
+{"rec": "event", "n": 24, "kind": "ERROR", "side": "B", "pkt": null, "t": "2026-12-04T18:55:49"}
+{"rec": "result", "n": 24, "text": ["Scenario 1 - B caught the impossible packet: B +1.", "Impossible packet #23 from A: seq+len=370: exceeds B's advertised window, which ends at byte 269 (ack 170 + rwnd 100)", "Cancelled packet(s): #23. A sends again from the last valid state.", "Score: A 0 : 0 B"], "score": {"A": 0, "B": 0}}
+{"rec": "event", "n": 25, "kind": "PKT", "side": "A", "pkt": [170, 70, 100, 20], "t": "2026-12-04T18:55:49"}
+{"rec": "event", "n": 26, "kind": "ERROR", "side": "B", "pkt": null, "t": "2026-12-04T18:55:50"}
+{"rec": "result", "n": 26, "text": ["Wrong ERROR by B: no impossible packet was sent. B -1. The ERROR is void; B must now send a proper packet.", "Score: A 0 : -1 B"], "score": {"A": 0, "B": -1}}
+{"rec": "event", "n": 27, "kind": "PKT", "side": "B", "pkt": [70, 190, 100, 5], "t": "2026-12-04T18:55:50"}
+{"rec": "event", "n": 28, "kind": "PKT", "side": "A", "pkt": [250, 75, 100, 10], "t": "2026-12-04T18:55:50"}
+{"rec": "event", "n": 29, "kind": "PKT", "side": "B", "pkt": [75, 190, 100, 5], "t": "2026-12-04T18:55:51"}
+{"rec": "event", "n": 30, "kind": "ERROR", "side": "A", "pkt": null, "t": "2026-12-04T18:55:51"}
+{"rec": "result", "n": 30, "text": ["Scenario 2 - B missed it, A reported it: A +1.", "Impossible packet #28 from A: seq=250: skips bytes 190-249; TCP sends bytes in order, expected seq=190", "Cancelled packet(s): #28, #29. A sends again from the last valid state.", "Score: A 1 : -1 B"], "score": {"A": 1, "B": -1}}
+{"rec": "event", "n": 31, "kind": "PKT", "side": "A", "pkt": [190, 75, 100, 10], "t": "2026-12-04T18:55:51"}
+{"rec": "event", "n": 32, "kind": "PKT", "side": "B", "pkt": [75, 200, 100, 0], "t": "2026-12-04T18:55:52"}
+{"rec": "event", "n": 33, "kind": "PKT", "side": "A", "pkt": [200, 75, 100, 10], "t": "2026-12-04T18:55:52"}
+{"rec": "event", "n": 34, "kind": "PKT", "side": "B", "pkt": [75, 210, 100, 5], "t": "2026-12-04T18:55:52"}
+{"rec": "result", "n": 34, "text": ["Scenario 3 - nobody noticed the impossible packet: B -1, A -1.", "Impossible packet #32 from B: len=0: every packet must carry at least 1 byte (length >= 1)", "Cancelled packet(s): #32, #33, #34. B sends again from the last valid state.", "Score: A 0 : -2 B"], "score": {"A": 0, "B": -2}}
+{"rec": "event", "n": 35, "kind": "PKT", "side": "B", "pkt": [75, 200, 100, 5], "t": "2026-12-04T18:55:52"}
+{"rec": "event", "n": 36, "kind": "PKT", "side": "A", "pkt": [200, 80, 100, 10], "t": "2026-12-04T18:55:53"}
+{"rec": "final", "score": {"A": 0, "B": -2}, "events": 36}

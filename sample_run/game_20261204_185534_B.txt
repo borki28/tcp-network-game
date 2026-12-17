@@ -1,0 +1,111 @@
+Client (player B) connecting to 127.0.0.1:5000 ...
+Connected to the server.
+======================================================================
+ TCP GAME  -  two-player mode (human vs. human)
+ You are B (client).  Opponent: A (server)
+ Start: seq=0 ack=0 rwnd=100 on both sides.  A sends first.  Response time limit: 6 s
+ Score: A 0 : 0 B
+======================================================================
+Commands
+  seq ack rwnd len      send a packet, e.g.  10 20 100 10   (also: seq=10 ack=20 rwnd=100 len=10)
+  ERROR  (or e)         declare that the packet you received is impossible
+  status                score, whose turn it is, remaining time, last packets
+  history               all packets exchanged so far
+  graph                 save the timeline graph as a PNG now
+  help                  this text
+  quit                  end the game (Rule 4: the game has no time limit)
+Waiting for A ...
+[#1] A -> B (you):  seq=0 ack=0 rwnd=100 len=10
+(script) 0 10 100 20
+[#2] B (you) -> A:  seq=0 ack=10 rwnd=100 len=20
+Waiting for A ...
+[#3] A -> B (you):  seq=10 ack=20 rwnd=100 len=10
+(script) 20 10 100 5
+[#4] B (you) -> A:  seq=20 ack=10 rwnd=100 len=5
+Waiting for A ...
+[#5] A -> B (you):  seq=20 ack=25 rwnd=100 len=10
+(script) 25 10 100 5
+[#6] B (you) -> A:  seq=25 ack=10 rwnd=100 len=5
+Waiting for A ...
+[#7] A -> B (you):  seq=30 ack=30 rwnd=100 len=10
+(script) 30 10 100 5
+[#8] B (you) -> A:  seq=30 ack=10 rwnd=100 len=5
+Waiting for A ...
+[#9] A -> B (you):  seq=10 ack=35 rwnd=100 len=10
+(script) 35 20 100 5
+[#10] B (you) -> A:  seq=35 ack=20 rwnd=100 len=5
+Waiting for A ...
+[#11] A -> B (you):  seq=20 ack=40 rwnd=100 len=10
+(script) 40 30 100 5
+[#12] B (you) -> A:  seq=40 ack=30 rwnd=100 len=5
+Waiting for A ...
+[#13] A -> B (you):  seq=30 ack=45 rwnd=100 len=10
+(script) 45 40 100 5
+[#14] B (you) -> A:  seq=45 ack=40 rwnd=100 len=5
+Waiting for A ...
+[#15] A -> B (you):  seq=40 ack=50 rwnd=100 len=60
+(script) 50 100 40 5
+[#16] B (you) -> A:  seq=50 ack=100 rwnd=40 len=5
+Waiting for A ...
+[#17] A -> B (you):  seq=100 ack=55 rwnd=100 len=40
+(script) 55 140 0 5
+[#18] B (you) -> A:  seq=55 ack=140 rwnd=0 len=5
+   .. A cannot send: B's window is closed (ack 140 + rwnd 0, next byte of A is 140). B must send again (window update); the time limit now applies to B.
+(script) WAIT 8
+[#19] B (you): no response within 6 s
+   >> Rule 3: B did not respond within 6 s. B -1. B must still send.
+   >> Score: A 0 : -1 B
+(script) 60 140 30 5
+[#20] B (you) -> A:  seq=60 ack=140 rwnd=30 len=5
+Waiting for A ...
+[#21] A -> B (you):  seq=140 ack=65 rwnd=100 len=30
+(script) 65 170 100 5
+[#22] B (you) -> A:  seq=65 ack=170 rwnd=100 len=5
+Waiting for A ...
+[#23] A -> B (you):  seq=170 ack=70 rwnd=100 len=200
+(script) ERROR
+[#24] B (you) -> A:  ERROR
+   >> Scenario 1 - B caught the impossible packet: B +1.
+   >> Impossible packet #23 from A: seq+len=370: exceeds B's advertised window, which ends at byte 269 (ack 170 + rwnd 100)
+   >> Cancelled packet(s): #23. A sends again from the last valid state.
+   >> Score: A 0 : 0 B
+Waiting for A ...
+[#25] A -> B (you):  seq=170 ack=70 rwnd=100 len=20
+(script) ERROR
+[#26] B (you) -> A:  ERROR
+   >> Wrong ERROR by B: no impossible packet was sent. B -1. The ERROR is void; B must now send a proper packet.
+   >> Score: A 0 : -1 B
+(script) 70 190 100 5
+[#27] B (you) -> A:  seq=70 ack=190 rwnd=100 len=5
+Waiting for A ...
+[#28] A -> B (you):  seq=250 ack=75 rwnd=100 len=10
+(script) 75 190 100 5
+[#29] B (you) -> A:  seq=75 ack=190 rwnd=100 len=5
+Waiting for A ...
+[#30] A -> B (you):  ERROR
+   >> Scenario 2 - B missed it, A reported it: A +1.
+   >> Impossible packet #28 from A: seq=250: skips bytes 190-249; TCP sends bytes in order, expected seq=190
+   >> Cancelled packet(s): #28, #29. A sends again from the last valid state.
+   >> Score: A 1 : -1 B
+Waiting for A ...
+[#31] A -> B (you):  seq=190 ack=75 rwnd=100 len=10
+(script) 75 200 100 0
+[#32] B (you) -> A:  seq=75 ack=200 rwnd=100 len=0
+Waiting for A ...
+[#33] A -> B (you):  seq=200 ack=75 rwnd=100 len=10
+(script) 75 210 100 5
+[#34] B (you) -> A:  seq=75 ack=210 rwnd=100 len=5
+   >> Scenario 3 - nobody noticed the impossible packet: B -1, A -1.
+   >> Impossible packet #32 from B: len=0: every packet must carry at least 1 byte (length >= 1)
+   >> Cancelled packet(s): #32, #33, #34. B sends again from the last valid state.
+   >> Score: A 0 : -2 B
+(script) 75 200 100 5
+[#35] B (you) -> A:  seq=75 ack=200 rwnd=100 len=5
+Waiting for A ...
+[#36] A -> B (you):  seq=200 ack=80 rwnd=100 len=10
+(script) WAIT 2
+(script) QUIT
+======================================================================
+ GAME OVER - final score: A 0 : -2 B
+ Log: logs/game_20261204_185534_B.txt / .jsonl     Timeline graph: logs/game_20261204_185534_B_timeline.png
+======================================================================

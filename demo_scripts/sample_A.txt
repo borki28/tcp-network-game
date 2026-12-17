@@ -1,0 +1,27 @@
+# Sample run - moves of player A (server).  Run with:  python server.py --timeout 6 --script demo_scripts/sample_A.txt
+# Case 1 - normal data exchange
+0 0 100 10
+10 20 100 10
+# Case 2 - B pretends #3 was lost; A continues with new data until the 3rd duplicate ACK
+20 25 100 10
+30 30 100 10
+# Case 2/3 - fast retransmit after the third duplicate ACK, then Go-Back-N
+10 35 100 10
+20 40 100 10
+30 45 100 10
+# Case 4 - flow control: A sends a lot, B's window gets small, then 0
+40 50 100 60
+100 55 100 40
+# (B advertises rwnd=0 -> A cannot send; B must send a window update; B times out)
+140 65 100 30
+# Case 5 - impossible packet (exceeds B's window), B catches it
+170 70 100 200
+170 70 100 20
+# Case 6 / Scenario 2 - A sends an impossible seq, B misses it, A reports it
+250 75 100 10
+ERROR
+190 75 100 10
+# Case 6 / Scenario 3 - B's impossible packet (len=0), A misses it, B does not report it
+200 75 100 10
+200 80 100 10
+# (B ends the game)

@@ -1,0 +1,33 @@
+# Sample run - moves of player B (client).  Run with:  python client.py --script demo_scripts/sample_B.txt
+0 10 100 20
+# B pretends that packet #3 was lost: ack=10 again (1st, 2nd, 3rd duplicate)
+20 10 100 5
+25 10 100 5
+30 10 100 5
+# B accepts the retransmission and the Go-Back-N resends
+35 20 100 5
+40 30 100 5
+45 40 100 5
+# Case 4 - small window (40), then zero window
+50 100 40 5
+55 140 0 5
+# A is blocked by rwnd=0, so B must send again; B waits too long -> B is penalised (Rule 3)
+WAIT 8
+60 140 30 5
+65 170 100 5
+# Case 5 - B catches A's impossible packet
+ERROR
+# Case 5 - wrong ERROR: A's packet was valid, B loses a point and must send a proper packet
+ERROR
+70 190 100 5
+# Case 6 / Scenario 2 - B does not notice A's impossible packet
+75 190 100 5
+# Case 6 / Scenario 3 - B sends an impossible packet (len=0) ...
+75 200 100 0
+# ... A replies normally and B does not report it either
+75 210 100 5
+# B sends again from the last valid state
+75 200 100 5
+# end of the sample game
+WAIT 2
+QUIT
